@@ -4,7 +4,7 @@ project(depotakip CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(cekirdek src/para.cpp src/tarih.cpp src/urun.cpp src/gida_urunu.cpp)
+add_library(cekirdek src/para.cpp src/tarih.cpp src/urun.cpp src/depo.cpp src/gida_urunu.cpp)
 target_include_directories(cekirdek PUBLIC include)
 if(MSVC)
     target_compile_options(cekirdek PUBLIC /W4)
