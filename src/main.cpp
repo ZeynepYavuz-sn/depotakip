@@ -62,3 +62,4 @@ int main() {
     std::cout << "Programdan çıkılıyor.\n";
     return 0;
 }
+

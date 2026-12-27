@@ -24,3 +24,4 @@ Proje: BILB2001 Proje 2, DepoTakip. C++20, CMake, CLion (Windows, MinGW).
 | Kim | Araç | Ne için | Nasıl doğrulandı |
 |---|---|---|---|
 | Zeynep | Claude | Git/CMake kurulumu, iskelet | Derleyip çalıştırdık |
+| Meryem | Claude | main.cpp menü iskeleti, güvenli sayı okuma, yer tutucular | 1, 9, 15, abc, 0 ile denendi |
