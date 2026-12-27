@@ -1,5 +1,4 @@
-//
-// Created by le#pragma once
+#pragma once
 #include <compare>
 #include <ostream>
 
