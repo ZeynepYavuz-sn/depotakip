@@ -2,10 +2,12 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include "tarih.hpp"
 
 #include "para.hpp"
 
 using depo::Para;
+using depo::Tarih;
 
 namespace {
 
@@ -44,12 +46,40 @@ namespace {
         assert(Para(100) != Para(101));
     }
 
+    void testTarihKarsilastirma() {
+    assert((Tarih{2026, 11, 26} > Tarih{2026, 11, 23}));
+    assert((Tarih{2025, 12, 1} < Tarih{2026, 1, 2}));
+    assert((Tarih{2026, 5, 10} == Tarih{2026, 5, 10}));
+    assert((Tarih{2026, 5, 10} != Tarih{2026, 5, 11}));
+    assert((Tarih{2026, 3, 1} < Tarih{2026, 12, 1}));
+}
+
+void testTarihYazdirma() {
+    std::ostringstream akis;
+    akis << Tarih{2026, 11, 5};
+    assert(akis.str() == "2026-11-05");
+}
+
+void testTarihOkuma() {
+    std::istringstream girdi("2026 11 23");
+    Tarih t;
+    assert(static_cast<bool>(girdi >> t));
+    assert((t == Tarih{2026, 11, 23}));
+
+    std::istringstream hatali("2026 abc 23");
+    Tarih eski{2000, 1, 1};
+    assert(!(hatali >> eski));
+    assert((eski == Tarih{2000, 1, 1}));  // başarısız okuma değeri bozmaz
+}
 }  // namespace
 
 int main() {
     testYazdirma();
     testAritmetik();
     testKarsilastirma();
+    testTarihKarsilastirma();
+    testTarihYazdirma();
+    testTarihOkuma();
     std::cout << "Tum testler gecti\n";
     return 0;
 }
