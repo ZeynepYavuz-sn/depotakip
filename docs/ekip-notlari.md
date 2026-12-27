@@ -18,7 +18,7 @@ Proje: BILB2001 Proje 2, DepoTakip. C++20, CMake, CLion (Windows, MinGW).
 
 ## Durum
 - [x] İskelet, CMake, .gitignore
-- [ ] Para
+- [x] Para
 
 ## YZ kullanımı (rapor için, herkes kendi satırını ekler)
 | Kim | Araç | Ne için | Nasıl doğrulandı |
