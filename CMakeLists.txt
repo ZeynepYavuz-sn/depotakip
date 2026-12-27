@@ -4,18 +4,18 @@ project(depotakip CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(uygulama src/main.cpp
-        src/para.cpp)
-target_include_directories(uygulama PRIVATE include)
-
+add_library(cekirdek src/para.cpp)
+target_include_directories(cekirdek PUBLIC include)
 if(MSVC)
-    target_compile_options(uygulama PRIVATE /W4)
+    target_compile_options(cekirdek PUBLIC /W4)
 else()
-    target_compile_options(uygulama PRIVATE -Wall -Wextra)
+    target_compile_options(cekirdek PUBLIC -Wall -Wextra)
 endif()
 
+add_executable(uygulama src/main.cpp)
+target_link_libraries(uygulama PRIVATE cekirdek)
+
 enable_testing()
-add_executable(testler tests/testler.cpp
-        include/para.h)
-target_include_directories(testler PRIVATE include)
+add_executable(testler tests/testler.cpp)
+target_link_libraries(testler PRIVATE cekirdek)
 add_test(NAME tum_testler COMMAND testler)
