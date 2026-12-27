@@ -19,3 +19,7 @@ enable_testing()
 add_executable(testler tests/testler.cpp)
 target_link_libraries(testler PRIVATE cekirdek)
 add_test(NAME tum_testler COMMAND testler)
+
+add_executable(yigin_kuyruk_testleri tests/yigin_kuyruk_deneme.cpp)
+target_link_libraries(yigin_kuyruk_testleri PRIVATE cekirdek)
+add_test(NAME yigin_kuyruk COMMAND yigin_kuyruk_testleri)
