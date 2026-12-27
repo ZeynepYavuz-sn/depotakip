@@ -1,0 +1,26 @@
+# Ekip notları (DepoTakip)
+
+Proje: BILB2001 Proje 2, DepoTakip. C++20, CMake, CLion (Windows, MinGW).
+
+## Kararlar
+- Ad uzayı: `depo`. Başlıkta `using namespace std;` yok.
+- Düzen: `include/` (.hpp, şablonlar dahil), `src/` (.cpp, main.cpp), `tests/testler.cpp`.
+- Her sınıf kendi .hpp/.cpp çiftinde. Yeni .cpp, CMakeLists.txt'e eklenir.
+- Ham new/delete yok; unique_ptr, gözlemci için ham işaretçi.
+- Para kuruş cinsinden `long long`, `double` yok.
+- Derleme sıfır uyarı: -Wall -Wextra.
+- Sınıf ve fonksiyon adları ödev belgesindeki gibi kalır; yerel değişkenleri kendimiz adlandırırız.
+
+## İş bölümü
+- Zeynep: Para, Tarih, Urun hiyerarşisi
+- Medine: Yigin<T>, Kuyruk<T>
+- Meryem: Depo, menü
+
+## Durum
+- [x] İskelet, CMake, .gitignore
+- [ ] Para
+
+## YZ kullanımı (rapor için, herkes kendi satırını ekler)
+| Kim | Araç | Ne için | Nasıl doğrulandı |
+|---|---|---|---|
+| Zeynep | Claude | Git/CMake kurulumu, iskelet | Derleyip çalıştırdık |
