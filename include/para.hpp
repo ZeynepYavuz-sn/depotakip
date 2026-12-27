@@ -1,5 +1,6 @@
 //
 // Created by le#pragma once
+#include <compare>
 #include <ostream>
 
 namespace depo {
