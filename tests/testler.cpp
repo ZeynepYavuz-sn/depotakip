@@ -5,13 +5,18 @@
 #include "tarih.hpp"
 #include "para.hpp"
 #include <memory>
-
 #include "gida_urunu.hpp"
+#include <vector>
+
+#include "elektronik.hpp"
+#include "temizlik.hpp"
 
 using depo::Para;
 using depo::Tarih;
 using depo::GidaUrunu;
 using depo::Urun;
+using depo::ElektronikUrun;
+using depo::TemizlikUrunu;
 
 namespace {
 
@@ -121,6 +126,34 @@ void testTarihOkuma() {
         assert(urun->kategori() == "Gıda");
         assert(urun->kdvYuzde() == 10);
     }
+    void testUrunTurleriBirlikte() {
+        std::vector<std::unique_ptr<Urun>> urunler;
+        urunler.push_back(std::make_unique<GidaUrunu>(
+            "8690001", "Süt 1 L", Para(3250), 12, 5, Tarih{2026, 11, 26}));
+        urunler.push_back(std::make_unique<ElektronikUrun>(
+            "8690042", "AA Pil (4'lü)", Para(8990), 3, 5, 24));
+        urunler.push_back(std::make_unique<TemizlikUrunu>(
+            "8690077", "Bulaşık Det.", Para(7400), 20, 5));
+
+        assert(urunler[0]->kategori() == "Gıda");
+        assert(urunler[1]->kategori() == "Elektronik");
+        assert(urunler[2]->kategori() == "Temizlik");
+
+        assert(!urunler[0]->kritikMi());
+        assert(urunler[1]->kritikMi());
+        assert(!urunler[2]->kritikMi());
+
+        const Tarih bugun{2026, 11, 23};
+        for (const auto& u : urunler) {
+            assert(u->satilabilirMi(bugun));
+        }
+
+        Para toplam;
+        for (const auto& u : urunler) {
+            toplam += u->toplamDeger();
+        }
+        assert(toplam == Para(213970));  // 2139,70 TL
+    }
 }  // namespace
 
 int main() {
@@ -134,6 +167,7 @@ int main() {
     testKritikStokVeDeger();
     testGidaSatilabilirMi();
     testSanalYikici();
+    testUrunTurleriBirlikte();
     std::cout << "Tum testler gecti\n";
     return 0;
 }
