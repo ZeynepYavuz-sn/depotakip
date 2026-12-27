@@ -1,5 +1,4 @@
-//
-// Created by lenovo o#pragma once
+#pragma once
 
 #include <compare>
 #include <istream>

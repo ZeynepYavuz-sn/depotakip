@@ -3,11 +3,15 @@
 #include <sstream>
 #include <string>
 #include "tarih.hpp"
-
 #include "para.hpp"
+#include <memory>
+
+#include "gida_urunu.hpp"
 
 using depo::Para;
 using depo::Tarih;
+using depo::GidaUrunu;
+using depo::Urun;
 
 namespace {
 
@@ -71,6 +75,52 @@ void testTarihOkuma() {
     assert(!(hatali >> eski));
     assert((eski == Tarih{2000, 1, 1}));  // başarısız okuma değeri bozmaz
 }
+    void testStokHareketleri() {
+        GidaUrunu sut("8690001", "Süt 1 L", Para(3250), 12, 5, Tarih{2026, 11, 26});
+        assert(sut.stok() == 12);
+
+        assert(!sut.stokCikar(15));   // yetersiz stok reddedilir
+        assert(sut.stok() == 12);     // ve stok değişmez
+        assert(!sut.stokCikar(0));
+        assert(!sut.stokCikar(-2));
+
+        assert(sut.stokCikar(12));
+        assert(sut.stok() == 0);
+        assert(!sut.stokCikar(1));    // boş stoktan çıkış
+
+        assert(!sut.stokEkle(0));
+        assert(!sut.stokEkle(-3));
+        assert(sut.stokEkle(4));
+        assert(sut.stok() == 4);
+    }
+
+    void testKritikStokVeDeger() {
+        GidaUrunu kritik("1", "A", Para(1000), 3, 5, Tarih{2026, 12, 1});
+        GidaUrunu sinirda("2", "B", Para(1000), 5, 5, Tarih{2026, 12, 1});
+        assert(kritik.kritikMi());
+        assert(!sinirda.kritikMi());
+        assert(kritik.toplamDeger() == Para(3000));
+        assert(sinirda.toplamDeger() == Para(5000));
+    }
+
+    void testGidaSatilabilirMi() {
+        GidaUrunu sut("8690001", "Süt 1 L", Para(3250), 12, 5, Tarih{2026, 11, 26});
+        const Urun& taban = sut;      // taban referansı üzerinden çağrı
+
+        assert(taban.satilabilirMi(Tarih{2026, 11, 23}));
+        assert(taban.satilabilirMi(Tarih{2026, 11, 26}));   // SKT günü hâlâ satılır
+        assert(!taban.satilabilirMi(Tarih{2026, 11, 27}));  // ertesi gün satılamaz
+
+        GidaUrunu tukenmis("3", "C", Para(500), 0, 2, Tarih{2026, 12, 31});
+        assert(!tukenmis.satilabilirMi(Tarih{2026, 11, 23}));
+    }
+
+    void testSanalYikici() {
+        std::unique_ptr<Urun> urun =
+            std::make_unique<GidaUrunu>("4", "D", Para(100), 1, 1, Tarih{2026, 12, 1});
+        assert(urun->kategori() == "Gıda");
+        assert(urun->kdvYuzde() == 10);
+    }
 }  // namespace
 
 int main() {
@@ -80,6 +130,10 @@ int main() {
     testTarihKarsilastirma();
     testTarihYazdirma();
     testTarihOkuma();
+    testStokHareketleri();
+    testKritikStokVeDeger();
+    testGidaSatilabilirMi();
+    testSanalYikici();
     std::cout << "Tum testler gecti\n";
     return 0;
 }
