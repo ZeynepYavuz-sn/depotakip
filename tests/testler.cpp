@@ -11,12 +11,21 @@
 #include "elektronik.hpp"
 #include "temizlik.hpp"
 
+#include "kuyruk.hpp"
+#include "siparis.hpp"
+#include "stok_hareketi.hpp"
+#include "yigin.hpp"
+
 using depo::Para;
 using depo::Tarih;
 using depo::GidaUrunu;
 using depo::Urun;
 using depo::ElektronikUrun;
 using depo::TemizlikUrunu;
+using depo::Kuyruk;
+using depo::Siparis;
+using depo::StokHareketi;
+using depo::Yigin;
 
 namespace {
 
@@ -154,6 +163,43 @@ void testTarihOkuma() {
         }
         assert(toplam == Para(213970));  // 2139,70 TL
     }
+    void testHareketGecmisiYigini() {
+        Yigin<StokHareketi> gecmis;
+        gecmis.ekle(StokHareketi{"8690001", 5, Tarih{2026, 11, 23}});
+        gecmis.ekle(StokHareketi{"8690001", -2, Tarih{2026, 11, 24}});
+        assert(gecmis.boyut() == 2);
+        assert(gecmis.tepe().miktar == -2);
+
+        // gezinme en yeniden en eskiye
+        std::vector<int> sira;
+        for (const auto& h : gecmis) {
+            sira.push_back(h.miktar);
+        }
+        assert((sira == std::vector<int>{-2, 5}));
+
+        // doğru kullanım: önce kopyala, sonra çıkar
+        StokHareketi son = gecmis.tepe();
+        gecmis.cikar();
+        assert(son.miktar == -2);
+        assert(gecmis.boyut() == 1);
+        assert(gecmis.tepe().miktar == 5);
+    }
+
+    void testSiparisKuyrugu() {
+        Kuyruk<Siparis> kuyruk;
+        kuyruk.ekle(Siparis{"1", 10, "A Ltd"});
+        kuyruk.ekle(Siparis{"2", 20, "B Ltd"});
+        kuyruk.ekle(Siparis{"3", 30, "C Ltd"});
+
+        assert(kuyruk.tepe().adet == 10);  // ilk verilen önce
+        kuyruk.cikar();
+
+        std::vector<std::string> kalan;
+        for (const auto& s : kuyruk) {
+            kalan.push_back(s.barkod);
+        }
+        assert((kalan == std::vector<std::string>{"2", "3"}));
+    }
 }  // namespace
 
 int main() {
@@ -168,6 +214,8 @@ int main() {
     testGidaSatilabilirMi();
     testSanalYikici();
     testUrunTurleriBirlikte();
+    testHareketGecmisiYigini();
+    testSiparisKuyrugu();
     std::cout << "Tum testler gecti\n";
     return 0;
 }
