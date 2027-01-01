@@ -15,6 +15,8 @@ namespace depo {
 
     class Depo {
     public:
+        const std::vector<std::unique_ptr<Urun>>& urunler() const { return urunler_; }
+        void ornekVeriEkle();
         bool ekle(std::unique_ptr<Urun> urun);
         Urun* bul(const std::string& barkod);
         const Urun* bul(const std::string& barkod) const;

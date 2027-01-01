@@ -4,6 +4,8 @@
 
 #include <iostream>
 
+#include "depo.hpp"
+
 int menuSecimiOku() {
     int secim = -1;
     while (!(std::cin >> secim)) {
@@ -25,41 +27,54 @@ void menuYazdir() {
     std::cout << "8) Raporlar  9) Örnek veri yükle  0) Çıkış\n";
     std::cout << "Seçiminiz: ";
 }
+
 void yerTutucu() {
     std::cout << "Bu özellik henüz hazır değil.\n";
 }
 
-void ornekVeriEkle() {
-    std::cout << "Örnek veri henüz hazır değil.\n";
+void urunleriListele(const depo::Depo& market) {
+    if (market.urunler().empty()) {
+        std::cout << "Depo boş.\n";
+        return;
+    }
+    for (const auto& u : market.urunler()) {
+        std::cout << "[" << u->kategori() << "] " << u->barkod() << " " << u->ad()
+                  << " " << u->birimFiyat() << " stok " << u->stok() << '\n';
+    }
 }
 
-void secimiIsle(int secim) {
+void secimiIsle(int secim, depo::Depo& market) {
     switch (secim) {
     case 0:
         break;
-    case 1: case 2: case 3: case 4:
-    case 5: case 6: case 7: case 8:
+    case 2:
+        urunleriListele(market);
+        break;
+    case 1: case 3: case 4: case 5:
+    case 6: case 7: case 8:
         yerTutucu();
         break;
     case 9:
-        ornekVeriEkle();
+        market.ornekVeriEkle();
+        std::cout << "Örnek veri yüklendi.\n";
         break;
     default:
         std::cout << "Geçersiz seçim. 0-9 arası bir sayı girin.\n";
         break;
     }
 }
+
 int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
 #endif
+    depo::Depo market;
     int secim = -1;
     while (secim != 0) {
         menuYazdir();
         secim = menuSecimiOku();
-        secimiIsle(secim);
+        secimiIsle(secim, market);
     }
     std::cout << "Programdan çıkılıyor.\n";
     return 0;
 }
-

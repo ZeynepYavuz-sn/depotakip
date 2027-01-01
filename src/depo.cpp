@@ -123,4 +123,8 @@ namespace depo {
         siparisler_.cikar();
         return true;
     }
+    void Depo::ornekVeriEkle() {
+        ekle(std::make_unique<GidaUrunu>("8690001", "Süt 1 L", Para(3250), 12, 5,
+                                         Tarih{2026, 11, 26}));
+    }
 }  // namespace depo
