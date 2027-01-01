@@ -1,0 +1,81 @@
+classDiagram
+    class Para {
+        -long long kurus_
+        +kurus() long long
+        +operator+(Para) Para
+        +operator-(Para) Para
+        +operator*(int) Para
+    }
+    class Tarih {
+        +int yil
+        +int ay
+        +int gun
+    }
+    class Urun {
+        <<abstract>>
+        -string barkod_
+        -string ad_
+        -Para birimFiyat_
+        -int stok_
+        -int kritikEsik_
+        +kategori() string*
+        +kdvYuzde() int*
+        +satilabilirMi(Tarih) bool
+        +kritikMi() bool
+        +toplamDeger() Para
+        +stokEkle(int) bool
+        +stokCikar(int) bool
+    }
+    class GidaUrunu {
+        -Tarih sonKullanma_
+        +satilabilirMi(Tarih) bool
+    }
+    class ElektronikUrun {
+        -int garantiAy_
+    }
+    class TemizlikUrunu
+    class StokHareketi {
+        <<struct>>
+        +string barkod
+        +int miktar
+        +Tarih tarih
+    }
+    class Siparis {
+        <<struct>>
+        +string barkod
+        +int adet
+        +string tedarikci
+    }
+    class Yigin~T~ {
+        +ekle(T)
+        +cikar()
+        +tepe() T
+        +bosMu() bool
+        +boyut() size_t
+    }
+    class Kuyruk~T~ {
+        +ekle(T)
+        +cikar()
+        +tepe() T
+        +bosMu() bool
+        +boyut() size_t
+    }
+    class Depo {
+        -vector~unique_ptr~Urun~~ urunler_
+        -Yigin~StokHareketi~ gecmis_
+        -Kuyruk~Siparis~ siparisler_
+        +ekle(unique_ptr~Urun~) bool
+        +bul(string) Urun*
+    }
+
+    Urun <|-- GidaUrunu
+    Urun <|-- ElektronikUrun
+    Urun <|-- TemizlikUrunu
+    Urun *-- Para : birimFiyat_
+    GidaUrunu *-- Tarih : sonKullanma_
+    StokHareketi *-- Tarih
+    Depo "1" *-- "*" Urun : sahip (unique_ptr)
+    Depo *-- Yigin : gecmis_
+    Depo *-- Kuyruk : siparisler_
+    Yigin ..> StokHareketi : kullanir
+    Kuyruk ..> Siparis : kullanir
