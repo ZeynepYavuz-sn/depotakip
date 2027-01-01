@@ -1,8 +1,16 @@
 #include "depo.hpp"
-
+#include <chrono>
 #include <utility>
 
 namespace depo {
+    namespace {
+        std::chrono::sys_days gunlereCevir(const Tarih& t) {
+            return std::chrono::sys_days{
+                std::chrono::year{t.yil} /
+                std::chrono::month{static_cast<unsigned>(t.ay)} /
+                std::chrono::day{static_cast<unsigned>(t.gun)}};
+        }
+    }
 
     bool Depo::ekle(std::unique_ptr<Urun> urun) {
         if (urun == nullptr || bul(urun->barkod()) != nullptr) {
@@ -81,5 +89,19 @@ namespace depo {
         }
         gecmis_.cikar();
         return true;
+    }
+    std::vector<const GidaUrunu*> Depo::sktYaklasanlar(int gunSayisi) const {
+        std::vector<const GidaUrunu*> sonuc;
+        for (const auto& u : urunler_) {
+            const auto* gida = dynamic_cast<const GidaUrunu*>(u.get());
+            if (gida == nullptr) {
+                continue;
+            }
+            auto kalan = (gunlereCevir(gida->sonKullanma()) - gunlereCevir(bugun_)).count();
+            if (kalan >= 0 && kalan <= gunSayisi) {
+                sonuc.push_back(gida);
+            }
+        }
+        return sonuc;
     }
 }  // namespace depo

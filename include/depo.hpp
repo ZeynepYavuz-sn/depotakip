@@ -6,6 +6,7 @@
 #include "stok_hareketi.hpp"
 #include "tarih.hpp"
 #include "urun.hpp"
+#include "gida_urunu.hpp"
 #include "yigin.hpp"
 
 namespace depo {
@@ -17,6 +18,7 @@ namespace depo {
         const Urun* bul(const std::string& barkod) const;
         Para toplamEnvanterDegeri() const;
         std::vector<const Urun*> kritikStoktakiler() const;
+        std::vector<const GidaUrunu*> sktYaklasanlar(int gunSayisi) const;
         void bugunuAyarla(const Tarih& bugun) { bugun_ = bugun; }
         bool stokGiris(const std::string& barkod, int miktar);
         bool stokCikis(const std::string& barkod, int miktar);
