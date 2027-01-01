@@ -44,7 +44,13 @@ void urunleriListele(const depo::Depo& market) {
     }
     for (const auto& u : market.urunler()) {
         std::cout << "[" << u->kategori() << "] " << u->barkod() << " " << u->ad()
-                  << " " << u->birimFiyat() << " stok " << u->stok() << '\n';
+                  << " " << u->birimFiyat() << " stok " << u->stok();
+        if (const auto* gida = dynamic_cast<const depo::GidaUrunu*>(u.get())) {
+            std::cout << " (SKT " << gida->sonKullanma() << ")";
+        } else if (const auto* cihaz = dynamic_cast<const depo::ElektronikUrun*>(u.get())) {
+            std::cout << " (garanti " << cihaz->garantiAy() << " ay)";
+        }
+        std::cout << '\n';
     }
 }
 void stokIslemi(depo::Depo& market, bool giris) {
