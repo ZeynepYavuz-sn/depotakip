@@ -79,3 +79,11 @@ classDiagram
     Depo *-- Kuyruk : siparisler_
     Yigin ..> StokHareketi : kullanir
     Kuyruk ..> Siparis : kullanir
+    class Dugum~T~ {
+        +T deger
+        +unique_ptr sonraki
+    }
+    Yigin *-- Dugum : tepe_
+    Kuyruk *-- Dugum : bas_
+    Dugum *-- Dugum : sonraki
+    Kuyruk ..> Dugum : son_
