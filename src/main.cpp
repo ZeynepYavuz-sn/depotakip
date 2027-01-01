@@ -3,6 +3,7 @@
 #endif
 
 #include <iostream>
+#include <string>
 
 #include "depo.hpp"
 
@@ -42,7 +43,51 @@ void urunleriListele(const depo::Depo& market) {
                   << " " << u->birimFiyat() << " stok " << u->stok() << '\n';
     }
 }
+void stokIslemi(depo::Depo& market, bool giris) {
+    std::string barkod;
+    std::cout << "Barkod: ";
+    std::getline(std::cin, barkod);
+    std::cout << "Miktar: ";
+    int miktar = menuSecimiOku();
+    bool tamam = giris ? market.stokGiris(barkod, miktar)
+                       : market.stokCikis(barkod, miktar);
+    std::cout << (tamam ? "İşlem yapıldı.\n"
+                        : "İşlem yapılamadı: barkod ya da miktar hatalı.\n");
+}
 
+void geriAlVeGoster(depo::Depo& market) {
+    std::cout << (market.geriAl() ? "Geri alındı.\n" : "Geri alınamadı.\n");
+    std::cout << "Kalan hareketler (en yeni üstte):\n";
+    for (const auto& h : market.gecmis()) {
+        std::cout << h.tarih << " " << h.barkod << " " << h.miktar << '\n';
+    }
+}
+void siparisleriListele(const depo::Depo& market) {
+    std::cout << "Bekleyen siparişler (ilk sıradaki önce):\n";
+    for (const auto& s : market.bekleyenSiparisler()) {
+        std::cout << s.barkod << " " << s.adet << " adet, " << s.tedarikci << '\n';
+    }
+}
+
+void siparisAl(depo::Depo& market) {
+    std::string barkod;
+    std::string tedarikci;
+    std::cout << "Barkod: ";
+    std::getline(std::cin, barkod);
+    std::cout << "Adet: ";
+    int adet = menuSecimiOku();
+    std::cout << "Tedarikçi: ";
+    std::getline(std::cin, tedarikci);
+    bool tamam = market.siparisVer(depo::Siparis{barkod, adet, tedarikci});
+    std::cout << (tamam ? "Sipariş verildi.\n" : "Sipariş verilemedi.\n");
+    siparisleriListele(market);
+}
+
+void teslimAl(depo::Depo& market) {
+    bool tamam = market.siparisTeslimAl();
+    std::cout << (tamam ? "Teslim alındı.\n" : "Teslim alınacak sipariş yok.\n");
+    siparisleriListele(market);
+}
 void secimiIsle(int secim, depo::Depo& market) {
     switch (secim) {
     case 0:
@@ -50,8 +95,22 @@ void secimiIsle(int secim, depo::Depo& market) {
     case 2:
         urunleriListele(market);
         break;
-    case 1: case 3: case 4: case 5:
-    case 6: case 7: case 8:
+    case 3:
+        stokIslemi(market, true);
+        break;
+    case 4:
+        stokIslemi(market, false);
+        break;
+    case 5:
+        geriAlVeGoster(market);
+        break;
+    case 6:
+        siparisAl(market);
+        break;
+    case 7:
+        teslimAl(market);
+        break;
+    case 1: case 8:
         yerTutucu();
         break;
     case 9:
@@ -69,6 +128,7 @@ int main() {
     SetConsoleOutputCP(CP_UTF8);
 #endif
     depo::Depo market;
+    market.bugunuAyarla(depo::Tarih{2026, 11, 23});
     int secim = -1;
     while (secim != 0) {
         menuYazdir();
