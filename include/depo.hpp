@@ -8,6 +8,8 @@
 #include "urun.hpp"
 #include "gida_urunu.hpp"
 #include "yigin.hpp"
+#include "kuyruk.hpp"
+#include "siparis.hpp"
 
 namespace depo {
 
@@ -24,10 +26,14 @@ namespace depo {
         bool stokCikis(const std::string& barkod, int miktar);
         bool geriAl();
         const Yigin<StokHareketi>& gecmis() const { return gecmis_; }
+        bool siparisVer(const Siparis& siparis);
+        bool siparisTeslimAl();
+        const Kuyruk<Siparis>& bekleyenSiparisler() const { return siparisler_; }
 
     private:
         std::vector<std::unique_ptr<Urun>> urunler_;
         Yigin<StokHareketi> gecmis_;
+        Kuyruk<Siparis> siparisler_;
         Tarih bugun_{};
     };
 

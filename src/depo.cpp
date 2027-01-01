@@ -104,4 +104,23 @@ namespace depo {
         }
         return sonuc;
     }
+    bool Depo::siparisVer(const Siparis& siparis) {
+        if (bul(siparis.barkod) == nullptr || siparis.adet <= 0) {
+            return false;
+        }
+        siparisler_.ekle(siparis);
+        return true;
+    }
+
+    bool Depo::siparisTeslimAl() {
+        if (siparisler_.bosMu()) {
+            return false;
+        }
+        Siparis s = siparisler_.tepe();
+        if (!stokGiris(s.barkod, s.adet)) {
+            return false;
+        }
+        siparisler_.cikar();
+        return true;
+    }
 }  // namespace depo
