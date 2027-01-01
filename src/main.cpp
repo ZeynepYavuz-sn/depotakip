@@ -88,6 +88,17 @@ void teslimAl(depo::Depo& market) {
     std::cout << (tamam ? "Teslim alındı.\n" : "Teslim alınacak sipariş yok.\n");
     siparisleriListele(market);
 }
+void raporlariGoster(const depo::Depo& market) {
+    std::cout << "Kritik stok (eşik altı):\n";
+    for (const auto* u : market.kritikStoktakiler()) {
+        std::cout << "  " << u->ad() << " " << u->stok() << " < " << u->kritikEsik() << '\n';
+    }
+    std::cout << "SKT'ye 7 gün kalanlar:\n";
+    for (const auto* g : market.sktYaklasanlar(7)) {
+        std::cout << "  " << g->ad() << " (SKT " << g->sonKullanma() << ")\n";
+    }
+    std::cout << "Toplam envanter değeri: " << market.toplamEnvanterDegeri() << '\n';
+}
 void secimiIsle(int secim, depo::Depo& market) {
     switch (secim) {
     case 0:
@@ -110,7 +121,10 @@ void secimiIsle(int secim, depo::Depo& market) {
     case 7:
         teslimAl(market);
         break;
-    case 1: case 8:
+    case 8:
+        raporlariGoster(market);
+        break;
+    case 1:
         yerTutucu();
         break;
     case 9:
