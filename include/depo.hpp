@@ -20,6 +20,8 @@ namespace depo {
         void bugunuAyarla(const Tarih& bugun) { bugun_ = bugun; }
         bool stokGiris(const std::string& barkod, int miktar);
         bool stokCikis(const std::string& barkod, int miktar);
+        bool geriAl();
+        const Yigin<StokHareketi>& gecmis() const { return gecmis_; }
 
     private:
         std::vector<std::unique_ptr<Urun>> urunler_;

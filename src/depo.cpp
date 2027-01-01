@@ -65,5 +65,21 @@ namespace depo {
         gecmis_.ekle(StokHareketi{barkod, -miktar, bugun_});
         return true;
     }
-
+    bool Depo::geriAl() {
+        if (gecmis_.bosMu()) {
+            return false;
+        }
+        StokHareketi h = gecmis_.tepe();
+        Urun* urun = bul(h.barkod);
+        if (urun == nullptr) {
+            return false;
+        }
+        bool basarili = h.miktar > 0 ? urun->stokCikar(h.miktar)
+                                     : urun->stokEkle(-h.miktar);
+        if (!basarili) {
+            return false;
+        }
+        gecmis_.cikar();
+        return true;
+    }
 }  // namespace depo
