@@ -108,6 +108,10 @@ void raporlariGoster(const depo::Depo& market) {
         std::cout << "  " << g->ad() << " (SKT " << g->sonKullanma() << ")\n";
     }
     std::cout << "Toplam envanter değeri: " << market.toplamEnvanterDegeri() << '\n';
+    std::cout << "Stok hareketleri (en yeni üstte):\n";
+    for (const auto& h : market.gecmis()) {
+        std::cout << "  " << h.tarih << " " << h.barkod << " " << h.miktar << '\n';
+    }
 }
 void urunEkle(depo::Depo& market) {
     std::cout << "Tür (1 Gıda, 2 Elektronik, 3 Temizlik): ";
