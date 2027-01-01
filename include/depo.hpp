@@ -3,7 +3,10 @@
 #include <string>
 #include <vector>
 
+#include "stok_hareketi.hpp"
+#include "tarih.hpp"
 #include "urun.hpp"
+#include "yigin.hpp"
 
 namespace depo {
 
@@ -12,9 +15,16 @@ namespace depo {
         bool ekle(std::unique_ptr<Urun> urun);
         Urun* bul(const std::string& barkod);
         const Urun* bul(const std::string& barkod) const;
+        Para toplamEnvanterDegeri() const;
+        std::vector<const Urun*> kritikStoktakiler() const;
+        void bugunuAyarla(const Tarih& bugun) { bugun_ = bugun; }
+        bool stokGiris(const std::string& barkod, int miktar);
+        bool stokCikis(const std::string& barkod, int miktar);
 
     private:
         std::vector<std::unique_ptr<Urun>> urunler_;
+        Yigin<StokHareketi> gecmis_;
+        Tarih bugun_{};
     };
 
 }  // namespace depo
