@@ -1,6 +1,8 @@
 #include "depo.hpp"
 #include <chrono>
 #include <utility>
+#include "elektronik.hpp"
+#include "temizlik.hpp"
 
 namespace depo {
     namespace {
@@ -126,5 +128,9 @@ namespace depo {
     void Depo::ornekVeriEkle() {
         ekle(std::make_unique<GidaUrunu>("8690001", "Süt 1 L", Para(3250), 12, 5,
                                          Tarih{2026, 11, 26}));
+        ekle(std::make_unique<ElektronikUrun>("8690042", "AA Pil (4'lü)", Para(8990),
+                                              3, 5, 24));
+        ekle(std::make_unique<TemizlikUrunu>("8690077", "Bulaşık Det.", Para(7400),
+                                             20, 5));
     }
 }  // namespace depo

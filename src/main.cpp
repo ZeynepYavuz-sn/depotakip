@@ -6,6 +6,10 @@
 #include <string>
 
 #include "depo.hpp"
+#include <memory>
+#include <utility>
+#include "elektronik.hpp"
+#include "temizlik.hpp"
 
 int menuSecimiOku() {
     int secim = -1;
@@ -99,6 +103,54 @@ void raporlariGoster(const depo::Depo& market) {
     }
     std::cout << "Toplam envanter değeri: " << market.toplamEnvanterDegeri() << '\n';
 }
+void urunEkle(depo::Depo& market) {
+    std::cout << "Tür (1 Gıda, 2 Elektronik, 3 Temizlik): ";
+    int tur = menuSecimiOku();
+    std::string barkod;
+    std::string ad;
+    std::cout << "Barkod: ";
+    std::getline(std::cin, barkod);
+    std::cout << "Ad: ";
+    std::getline(std::cin, ad);
+    std::cout << "Fiyat (kuruş): ";
+    int fiyat = menuSecimiOku();
+    std::cout << "Stok: ";
+    int stok = menuSecimiOku();
+    std::cout << "Kritik eşik: ";
+    int esik = menuSecimiOku();
+    if (barkod.empty() || ad.empty() || fiyat <= 0 || stok < 0 || esik < 0) {
+        std::cout << "Hatalı bilgi, ürün eklenmedi.\n";
+        return;
+    }
+
+    std::unique_ptr<depo::Urun> urun;
+    if (tur == 1) {
+        depo::Tarih skt;
+        std::cout << "SKT (yıl ay gün, ör. 2026 11 26): ";
+        bool okundu = static_cast<bool>(std::cin >> skt);
+        if (!okundu) {
+            std::cin.clear();
+        }
+        std::cin.ignore(10000, '\n');
+        if (okundu && skt.ay >= 1 && skt.ay <= 12 && skt.gun >= 1 && skt.gun <= 31) {
+            urun = std::make_unique<depo::GidaUrunu>(barkod, ad, depo::Para(fiyat),
+                                                     stok, esik, skt);
+        }
+    } else if (tur == 2) {
+        std::cout << "Garanti (ay): ";
+        int garanti = menuSecimiOku();
+        if (garanti >= 0) {
+            urun = std::make_unique<depo::ElektronikUrun>(barkod, ad, depo::Para(fiyat),
+                                                          stok, esik, garanti);
+        }
+    } else if (tur == 3) {
+        urun = std::make_unique<depo::TemizlikUrunu>(barkod, ad, depo::Para(fiyat),
+                                                     stok, esik);
+    }
+
+    bool tamam = market.ekle(std::move(urun));
+    std::cout << (tamam ? "Ürün eklendi.\n" : "Ürün eklenemedi.\n");
+}
 void secimiIsle(int secim, depo::Depo& market) {
     switch (secim) {
     case 0:
@@ -125,7 +177,7 @@ void secimiIsle(int secim, depo::Depo& market) {
         raporlariGoster(market);
         break;
     case 1:
-        yerTutucu();
+        urunEkle(market);
         break;
     case 9:
         market.ornekVeriEkle();
